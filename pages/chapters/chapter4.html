@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Love Quest</title>
+
+<link rel="stylesheet"
+      href="../../css/style.css">
+
+</head>
+
+<body class="chapter-page">
+
+<!-- Envelope -->
+
+<div id="envelopeScene" class="envelope-scene">
+
+    <div id="letter" class="letter-container">
+
+<svg id="envelopeSVG"
+     viewBox="0 0 500 340"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Shadow -->
+
+    <ellipse
+        cx="250"
+        cy="290"
+        rx="170"
+        ry="25"
+        fill="rgba(0,0,0,.15)"
+        class="shadow"/>
+
+    <!-- Letter -->
+
+    <rect
+        id="paper"
+        x="120"
+        y="85"
+        width="260"
+        height="180"
+        rx="10"
+        fill="#fffdf8"/>
+
+    <!-- Paper Lines -->
+
+    <line x1="150" y1="120" x2="350" y2="120"
+          stroke="#ffd4df"/>
+
+    <line x1="150" y1="145" x2="330" y2="145"
+          stroke="#ffd4df"/>
+
+    <line x1="150" y1="170" x2="340" y2="170"
+          stroke="#ffd4df"/>
+
+    <!-- Envelope -->
+
+    <rect
+        x="100"
+        y="120"
+        width="300"
+        height="170"
+        rx="12"
+        fill="#ff7ba5"/>
+
+    <!-- Left Fold -->
+
+    <polygon
+        points="
+        100,120
+        250,220
+        100,290"
+        fill="#ff6c99"/>
+
+    <!-- Right Fold -->
+
+    <polygon
+        points="
+        400,120
+        250,220
+        400,290"
+        fill="#ff6c99"/>
+
+    <!-- Bottom Fold -->
+
+    <polygon
+        points="
+        100,290
+        250,200
+        400,290"
+        fill="#ff5f8d"/>
+
+    <!-- Flap -->
+
+    <polygon
+        id="flap"
+        points="
+        100,120
+        250,220
+        400,120"
+        fill="#ff8db2"/>
+
+    <!-- Heart -->
+
+    <text
+        x="250"
+        y="235"
+        text-anchor="middle"
+        font-size="40">
+
+        ❤️
+
+    </text>
+
+</svg>
+
+</div>
+
+    <p class="open-text">
+        Tap the envelope ❤️
+    </p>
+
+</div>
+
+<!-- Letter -->
+
+<div
+    id="letterScene"
+    class="letter-scene">
+
+    <div class="letter-paper">
+
+        <div id="letterContent"></div>
+
+        <button
+            id="continueBtn"
+            class="primary-btn">
+
+            Continue →
+
+        </button>
+
+    </div>
+
+</div>
+
+<div id="pageTransition"></div>
+
+<script type="module"
+        src="../../js/chapter.js"></script>
+
+</body>
+
+</html>

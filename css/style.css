@@ -1,0 +1,767 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Poppins",sans-serif;
+    width:100%;
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(
+    -45deg,
+    #C33764,
+    #D94E7A,
+    #F06FA8,
+    #FFD1DC
+);
+
+background-size: 400% 400%;
+
+animation: gradientMove 18s ease infinite;
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
+
+button{
+    font-family:inherit;
+}
+
+img{
+    display:block;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+.hidden{
+    display:none;
+}
+
+/* ==========================================
+   GLASS CARD
+========================================== */
+
+.glass-card{
+
+    width:min(92vw,650px);
+
+    padding:35px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.18);
+
+    text-align:center;
+
+}
+
+/* ==========================================
+   TITLES
+========================================== */
+
+h1{
+
+    color:white;
+
+    font-size:2.2rem;
+
+    margin-bottom:15px;
+
+    text-shadow:
+        0 4px 15px rgba(0,0,0,.18);
+
+}
+
+h2{
+
+    color:white;
+
+    margin:15px 0;
+
+}
+
+p{
+
+    color:white;
+
+    line-height:1.7;
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.primary-btn{
+
+    margin-top:30px;
+
+    padding:15px 38px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:white;
+
+    color:#d93d7d;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.15);
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 35px rgba(0,0,0,.22);
+
+}
+
+.primary-btn:active{
+
+    transform:scale(.96);
+
+}
+
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+.login-card{
+
+    width:min(92vw,420px);
+
+    animation:fadeUp .8s ease;
+
+}
+
+.login-subtitle{
+
+    margin-bottom:25px;
+
+    color:white;
+
+    opacity:.9;
+
+}
+
+#pinDisplay{
+
+    font-size:2rem;
+
+    letter-spacing:10px;
+
+    color:white;
+
+    margin-bottom:25px;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   KEYPAD
+========================================== */
+
+.keypad{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:15px;
+
+}
+
+.keypad button{
+
+    height:65px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.85);
+
+    color:#d63f7f;
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.keypad button:hover{
+
+    transform:translateY(-3px);
+
+    background:white;
+
+}
+
+.keypad button:active{
+
+    transform:scale(.95);
+
+}
+
+/* ==========================================
+   PAGE TRANSITION
+========================================== */
+
+#pageTransition{
+
+    position:fixed;
+
+    inset:0;
+
+    background:black;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:opacity .8s ease;
+
+    z-index:99999;
+
+}
+
+#pageTransition.active{
+
+    opacity:1;
+
+}
+
+/* ==========================================
+   CHAPTER PAGE
+========================================== */
+
+.chapter-page{
+
+    overflow:hidden;
+
+}
+
+/* ==========================================
+   ENVELOPE
+========================================== */
+
+.envelope-scene{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.letter-container{
+
+    width:320px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.letter-container:hover{
+
+    transform:scale(1.05);
+
+}
+
+.letter{
+
+    width:100%;
+
+}
+
+/* ==========================================
+   LETTER SCENE
+========================================== */
+
+.letter-scene{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.35);
+
+    backdrop-filter:blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.5s;
+
+}
+
+.letter-scene.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ==========================================
+   LETTER PAPER
+========================================== */
+
+.letter-paper{
+
+    width:min(850px,92vw);
+
+    height:min(90vh,820px);
+
+    background:#fffdf8;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+    transform:scale(.2);
+
+    transition:.6s;
+
+}
+
+.letter-scene.show .letter-paper{
+
+    transform:scale(1);
+
+}
+
+#letterContent{
+
+    flex:1;
+
+    overflow:auto;
+
+    white-space:pre-wrap;
+
+    line-height:2;
+
+    font-size:1.1rem;
+
+    color:#444;
+
+}
+
+/* ==========================================
+   PROGRESS PAGE
+========================================== */
+
+.progress-page{
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.progress-card{
+    animation: fadeUp .8s ease;
+    width: fit-content;
+    text-align: center;
+}
+
+.puzzle-grid{
+    width: 340px;
+    height: 340px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 170px);
+    grid-template-rows: repeat(2, 170px);
+
+    margin: 20px auto;
+    gap: 0;
+}
+
+.piece{
+    width:170px;
+    height:170px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+
+    opacity:0;
+    transform:scale(.7);
+
+    transition:.6s;
+}
+
+.piece.show{
+    opacity: 1;
+    transform: scale(1);
+}
+
+#progressText{
+    margin-top: 15px;
+    text-align: center;
+}
+/* ==========================================
+FINAL PAGE
+========================================== */
+
+.final-page{
+
+    overflow-y:auto;
+
+    padding:40px 20px;
+
+}
+
+.final-card{
+
+    width:min(90vw,700px);
+
+    text-align:center;
+
+    animation:fadeUp .8s ease;
+
+}
+
+.final-subtitle{
+
+    color:white;
+
+    opacity:.9;
+
+    margin-bottom:25px;
+
+}
+
+.photo-wrapper{
+
+    margin:30px auto;
+
+}
+
+.final-photo{
+
+    width:100%;
+
+    max-width:380px;
+
+    border-radius:18px;
+
+    display:block;
+
+    margin:auto;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.25);
+
+    animation:
+        floatPhoto 6s ease-in-out infinite;
+
+}
+
+.final-message{
+
+    margin:30px auto;
+
+    max-width:500px;
+
+    color:white;
+
+    line-height:2;
+
+    font-size:1.05rem;
+
+}
+
+@keyframes floatPhoto{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+.letter-container{
+
+    width:360px;
+
+    cursor:pointer;
+
+    animation:floatEnvelope 5s ease-in-out infinite;
+
+    transition:.4s;
+
+}
+
+#envelopeSVG{
+
+    width:100%;
+
+    overflow:visible;
+
+}
+
+#paper{
+
+    transform-box:fill-box;
+
+    transform-origin:center bottom;
+
+    transition:1s;
+
+}
+
+#flap{
+
+    transform-box:fill-box;
+
+    transform-origin:center top;
+
+    transition:.8s;
+
+}
+
+.shadow{
+
+    transition:.8s;
+
+}
+
+@keyframes floatEnvelope{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+/* Envelope Fade */
+
+.envelope-scene{
+
+    transition:
+        opacity .6s ease;
+
+}
+
+/* Envelope Open */
+
+.letter-container.open{
+
+    animation:
+        envelopeLift 1.3s forwards;
+
+}
+
+.open #flap{
+
+    transform:rotateX(180deg);
+
+}
+
+.open #paper{
+
+    transform:
+        translateY(-120px);
+
+}
+
+#paper{
+
+    transform-box:fill-box;
+    transform-origin:center bottom;
+    transition:1s ease;
+
+}
+
+#flap{
+
+    transform-box:fill-box;
+    transform-origin:center top;
+    transition:.8s ease;
+
+}
+
+/* Lift Animation */
+
+@keyframes envelopeLift{
+
+    0%{
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+    40%{
+
+        transform:
+            translateY(-20px)
+            scale(1.03);
+
+    }
+
+    70%{
+
+        transform:
+            translateY(-40px)
+            scale(1.05);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-80px)
+            scale(.9);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes gradientMove{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+/* ======================================
+   FLOATING BACKGROUND
+====================================== */
+
+#floating-container{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:0;
+
+}
+
+/* Individual floating image */
+
+.floating-item{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    user-select:none;
+
+    pointer-events:none;
+
+    will-change:transform;
+
+    filter:
+
+        drop-shadow(
+            0 6px 12px rgba(0,0,0,.15)
+        );
+
+    transition:
+
+        opacity .5s;
+
+}

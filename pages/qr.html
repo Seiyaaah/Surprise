@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Next Memory</title>
+
+<link
+rel="stylesheet"
+href="../css/style.css">
+
+</head>
+
+<body>
+
+<div class="glass-card">
+
+<h1>
+Scan Me ❤️
+</h1>
+
+<img
+id="qrImage"
+style="
+width:300px;
+margin:auto;
+display:block;
+">
+
+<p
+style="margin-top:20px;">
+
+Scan this QR Code
+to unlock the next chapter.
+
+</p>
+
+<button
+id="homeBtn"
+class="primary-btn">
+
+Return Home
+
+</button>
+
+</div>
+
+<div id="pageTransition"></div>
+
+<script type="module">
+
+import { transitionTo } from "../js/transition.js";
+
+const chapter=
+Number(localStorage.getItem("chapter"));
+
+const qr=
+document.getElementById("qrImage");
+
+qr.src=`../assets/qr/qr${chapter+1}.png`;
+
+document
+.getElementById("homeBtn")
+.onclick=()=>{
+
+transitionTo("../index.html");
+
+};
+
+</script>
+
+</body>
+
+</html>

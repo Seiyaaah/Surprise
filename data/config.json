@@ -1,0 +1,90 @@
+{
+  "site": {
+    "title": "Love Quest"
+  },
+
+  "login": {
+    "pin": "2112",
+    "nextPage": "pages/chapters/chapter1.html"
+  },
+
+  "music": {
+    "login": "assets/audio/bgm/login.mp3",
+    "chapter": "assets/audio/bgm/chapter.mp3",
+    "progress": "assets/audio/bgm/progress.mp3",
+    "final": "assets/audio/bgm/final.mp3"
+  },
+
+  "sounds": {
+    "click": "assets/audio/sfx/click.mp3",
+    "success": "assets/audio/sfx/success.mp3"
+  },
+
+  "floatingImages":[
+
+    "assets/floating/heart1.png",
+    "assets/floating/heart2.png",
+    "assets/floating/heart3.png",
+    "assets/floating/heart4.png",
+
+    "assets/floating/sakura1.png",
+    "assets/floating/sakura2.png",
+    "assets/floating/sakura3.png",
+    "assets/floating/sakura4.png",
+    "assets/floating/sakura5.png",
+    "assets/floating/sakura6.png",
+
+    "assets/floating/sparkle1.png",
+    "assets/floating/sparkle2.png",
+    "assets/floating/sparkle3.png",
+    "assets/floating/sparkle4.png",
+
+    "assets/floating/photo1.png",
+    "assets/floating/photo2.png",
+    "assets/floating/photo3.png",
+    "assets/floating/photo4.png"
+
+  ],
+
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Chapter One",
+      "letter": "data/chapter1.txt",
+      "page": "pages/chapters/chapter1.html",
+      "qr": "assets/qr/qr1.png"
+    },
+    {
+      "id": 2,
+      "title": "Chapter Two",
+      "letter": "data/chapter2.txt",
+      "page": "pages/chapters/chapter2.html",
+      "qr": "assets/qr/qr2.png"
+    },
+    {
+      "id": 3,
+      "title": "Chapter Three",
+      "letter": "data/chapter3.txt",
+      "page": "pages/chapters/chapter3.html",
+      "qr": "assets/qr/qr3.png"
+    },
+    {
+      "id": 4,
+      "title": "Chapter Four",
+      "letter": "data/chapter4.txt",
+      "page": "pages/chapters/chapter4.html",
+      "qr": "assets/qr/qr4.png"
+    }
+  ],
+
+  "puzzle": {
+    "pieces": 4,
+    "folder": "assets/puzzle/",
+    "finalImage": "assets/puzzle/final-photo.png"
+  },
+
+  "links": {
+    "lastSurprise": "https://your-photobooth-link.com",
+    "lastSurprises": "https://your-photobooth-link.com"
+  }
+}
